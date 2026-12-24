@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillUp Learning - Online Learning Platform</title>
+
+    <style>
+        :root {
+            --primary: #0a66c2;
+            --primary-dark: #004182;
+            --green: #057642;
+            --text: #242424;
+            --muted: #666;
+            --light: #f3f2ef;
+            --border: #dedede;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 27px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            font-size: 18px;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            background: #f3f6f8;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 30px;
+            padding: 12px 23px;
+            border: 1px solid var(--primary);
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #e8f3ff;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: var(--light);
+            padding: 80px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 4vw, 58px);
+            line-height: 1.13;
+            color: #283e4a;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            color: #555;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            width: 100%;
+        }
+
+        /* STATISTICS */
+
+        .statistics {
+            border-bottom: 1px solid var(--border);
+            padding: 35px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h2 {
+            font-size: 34px;
+            color: var(--primary);
+        }
+
+        .stat p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* COURSE FILTERS */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .chip {
+            border: 1px solid #777;
+            border-radius: 25px;
+            padding: 9px 20px;
+            color: #444;
+            background: white;
+            transition: .2s;
+        }
+
+        .chip:hover {
+            background: #eeeeee;
+        }
+
+        .chip.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        /* COURSE CARDS */
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .course-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,.06);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 20px rgba(0,0,0,.12);
+        }
+
+        .course-thumbnail {
+            height: 150px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,.7);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .course-content {
+            padding: 17px;
+        }
+
+        .course-type {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .course-title {
+            font-size: 17px;
+            line-height: 1.4;
+            margin: 10px 0;
+            min-height: 48px;
+            cursor: pointer;
+        }
+
+        .course-title:hover {
+            color: var(--primary);
+        }
+
+        .course-author {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .course-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            margin-top: 15px;
+            padding-top: 12px;
+        }
+
+        .course-footer span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .bookmark {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--muted);
+            padding: 50px 0;
+        }
+
+        /* TOPICS */
+
+        .topics-section {
+            background: #f7f7f7;
+        }
+
+        .topics-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .topic-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* LEARNING PATH */
+
+        .path-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .path-card {
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+        }
+
+        .path-icon {
+            width: 52px;
+            height: 52px;
+            background: #e8f3ff;
+            border-radius: 10px;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .path-card small {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .path-card h3 {
+            font-size: 21px;
+            margin: 8px 0;
+        }
+
+        .path-card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: var(--light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 35px;
+        }
+
+        .feature-icon {
+            font-size: 34px;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .feature p {
+            color: var(--muted);
+        }
+
+        /* CTA */
+
+        .cta-section {
+            background: #e8f3ff;
+            text-align: center;
+            padding: 65px 24px;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #f3f2ef;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 14px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            margin-top: 35px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            color: #777;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* MODAL */
+
+        dialog {
+            width: min(560px, 92vw);
+            max-height: 90vh;
+            border: none;
+            border-radius: 12px;
+            padding: 30px;
+            margin: auto;
+            box-shadow: 0 10px 50px #0003;
+        }
+
+        dialog::backdrop {
+            background: rgba(0,0,0,.55);
+        }
+
+        .modal-close {
+            float: right;
+            background: transparent;
+            border: none;
+            font-size: 27px;
+            color: #555;
+        }
+
+        .modal-category {
+            color: var(--primary);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .lesson-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .lesson-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #eee;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--green);
+            transition: width .3s;
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #666;
+            background: #f3f6f8;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .course-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .navbar {
+                gap: 12px;
+            }
+
+            .hero-grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+
+            .search-box {
+                order: 3;
+                flex-basis: 100%;
+                max-width: none;
+            }
+
+            .hero-grid,
+            .topics-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 45px 0;
+            }
+
+            .hero-image {
+                max-width: 450px;
+                margin: auto;
+            }
+
+            .course-grid,
+            .path-grid,
+            .feature-grid,
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .course-grid,
+            .path-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-actions .btn {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .logo span {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav class="navbar container">
+            <a href="#" class="logo">
+                SkillUp <span>LEARNING</span>
+            </a>
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Cari keahlian, subjek, atau kursus..."
+                    aria-label="Cari kursus"
+                >
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="savedButton">
+                    Favorit
+                </button>
+
+                <a href="#courses" class="btn btn-primary">
+                    Mulai belajar
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="container hero-grid">
+
+            <div>
+                <div class="eyebrow">
+                    INVEST IN YOUR FUTURE
+                </div>
+
+                <h1>
+                    Kembangkan keahlian.
+                    Majukan karier Anda.
+                </h1>
+
+                <p>
+                    Pelajari keahlian baru dari berbagai bidang,
+                    tingkatkan kompetensi profesional, dan raih
+                    tujuan karier Anda melalui pembelajaran fleksibel.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn btn-primary">
+                        Jelajahi kursus
+                    </a>
+
+                    <button
+                        class="btn btn-outline"
+                        onclick="showBusiness()"
+                    >
+                        Untuk tim saya
+                    </button>
+                </div>
+            </div>
+
+            <svg class="hero-image"
+                 viewBox="0 0 500 380"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Ilustrasi pembelajaran online">
+
+                <circle cx="250" cy="190" r="180"
+                        fill="#d8e6e8"/>
+
+                <rect x="45" y="55" width="400" height="255"
+                      rx="12" fill="#344e5e"/>
+
+                <rect x="59" y="69" width="372" height="222"
+                      rx="5" fill="#ffffff"/>
+
+                <rect x="72" y="82" width="225" height="196"
+                      rx="6" fill="#e7b78d"/>
+
+                <circle cx="185" cy="145" r="37"
+                        fill="#9b674c"/>
+
+                <path d="M148 140 Q143 91 188 103
+                         Q228 100 221 145 L211 130
+                         Q180 133 160 119Z"
+                      fill="#263b44"/>
+
+                <path d="M116 278 L124 212
+                         Q184 166 247 212 L257 278Z"
+                      fill="#477b78"/>
+
+                <circle cx="185" cy="232" r="23"
+                        fill="#ffffff" opacity=".9"/>
+
+                <path d="M178 219 L198 232 L178 245Z"
+                      fill="#344e5e"/>
+
+                <rect x="310" y="85" width="107" height="12"
+                      rx="3" fill="#0a66c2"/>
+
+                <rect x="310" y="111" width="107" height="43"
+                      rx="4" fill="#e3edf3"/>
+
+                <rect x="310" y="165" width="107" height="43"
+                      rx="4" fill="#e3edf3"/>
+
+                <rect x="310" y="219" width="107" height="43"
+                      rx="4" fill="#e3edf3"/>
+
+                <path d="M20 310 H470 L490 331
+                         Q482 343 457 343 H45
+                         Q20 343 20 331Z"
+                      fill="#8fa6b1"/>
+
+                <circle cx="448" cy="54" r="40"
+                        fill="#057642"/>
+
+                <path d="M429 54 L442 67 L467 39"
+                      stroke="white" stroke-width="7"
+                      stroke-linecap="round" fill="none"/>
+
+                <rect x="5" y="170" width="80" height="88"
+                      rx="10" fill="#ffffff" stroke="#ddd"/>
+
+                <rect x="20" y="220" width="12" height="24"
+                      fill="#0a66c2"/>
+
+                <rect x="38" y="204" width="12" height="40"
+                      fill="#0a66c2"/>
+
+                <rect x="56" y="185" width="12" height="59"
+                      fill="#0a66c2"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <div class="statistics">
+        <div class="container stats-grid">
+
+            <div class="stat">
+                <h2>3</h2>
+                <p>Kategori utama</p>
+            </div>
+
+            <div class="stat">
+                <h2>12</h2>
+                <p>Kursus demo</p>
+            </div>
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Akses platform</p>
+            </div>
+
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Belajar fleksibel</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- COURSE CATALOG -->
+
+    <section id="courses">
+        <div class="container">
+
+            <h2 class="section-title" id="catalogTitle">
+                Jelajahi kursus populer
+            </h2>
+
+            <p class="section-description">
+                Tingkatkan keahlian yang relevan dengan
+                kebutuhan dunia kerja.
+            </p>
+
+            <div class="filters" id="categoryFilters">
+
+                <button class="chip active"
+                        data-category="Semua">
+                    Semua kursus
+                </button>
+
+                <button class="chip"
+                        data-category="Bisnis">
+                    Bisnis
+                </button>
+
+                <button class="chip"
+                        data-category="Teknologi">
+                    Teknologi
+                </button>
+
+                <button class="chip"
+                        data-category="Kreatif">
+                    Kreatif
+                </button>
+
+            </div>
+
+            <div class="course-grid" id="courseGrid"></div>
+
+        </div>
+    </section>
+
+    <!-- TOPICS -->
+
+    <section class="topics-section" id="topics">
+        <div class="container topics-layout">
+
+            <div>
+                <h2 class="section-title">
+                    Temukan keahlian yang tepat untuk Anda
+                </h2>
+
+                <p class="section-description">
+                    Pilih topik pembelajaran sesuai kebutuhan
+                    dan tujuan karier Anda.
+                </p>
+            </div>
+
+            <div class="topic-list" id="topicList"></div>
+
+        </div>
+    </section>
+
+    <!-- LEARNING PATHS -->
+
+    <section id="learning-paths">
+        <div class="container">
+
+            <h2 class="section-title">
+                Bangun jalur karier Anda
+            </h2>
+
+            <p class="section-description">
+                Pembelajaran terstruktur untuk mengembangkan
+                kompetensi profesional.
+            </p>
+
+            <div class="path-grid">
+
+                <article class="path-card">
+                    <div class="path-icon">↗</div>
+                    <small>LEARNING PATH</small>
+
+                    <h3>Financial Analyst</h3>
+
+                    <p>
+                        Kuasai financial modeling, analisis
+                        laporan keuangan, Excel, dan valuasi.
+                    </p>
+
+                    <button class="btn btn-outline"
+                            onclick="openPath('finance')">
+                        Lihat jalur belajar
+                    </button>
+                </article>
+
+                <article class="path-card">
+                    <div class="path-icon">▥</div>
+                    <small>LEARNING PATH</small>
+
+                    <h3>Data Analyst</h3>
+
+                    <p>
+                        Pelajari Python, Power BI, visualisasi
+                        data, dan analisis bisnis.
+                    </p>
+
+                    <button class="btn btn-outline"
+                            onclick="openPath('data')">
+                        Lihat jalur belajar
+                    </button>
+                </article>
+
+                <article class="path-card">
+                    <div class="path-icon">♟</div>
+                    <small>LEARNING PATH</small>
+
+                    <h3>Business Leader</h3>
+
+                    <p>
+                        Kembangkan kemampuan kepemimpinan,
+                        komunikasi, dan manajemen strategis.
+                    </p>
+
+                    <button class="btn btn-outline"
+                            onclick="openPath('leader')">
+                        Lihat jalur belajar
+                    </button>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features-section" id="features">
+        <div class="container">
+
+            <h2 class="section-title">
+                Pembelajaran untuk setiap tahap karier
+            </h2>
+
+            <div class="feature-grid">
+
+                <div class="feature">
+                    <div class="feature-icon">◎</div>
+
+                    <h3>Pembelajaran personal</h3>
+
+                    <p>
+                        Pilih kursus sesuai minat, kebutuhan,
+                        dan target pengembangan kompetensi Anda.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">▷</div>
+
+                    <h3>Belajar secara fleksibel</h3>
+
+                    <p>
+                        Susun jadwal pembelajaran Anda sendiri
+                        dan akses platform dari berbagai perangkat.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+
+                    <h3>Pantau perkembangan</h3>
+
+                    <p>
+                        Simpan kursus favorit dan tandai materi
+                        yang telah Anda selesaikan.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+
+        <h2>Siap untuk langkah karier berikutnya?</h2>
+
+        <p>
+            Investasikan waktu Anda untuk membangun
+            keahlian yang lebih relevan.
+        </p>
+
+        <a href="#courses" class="btn btn-primary">
+            Mulai belajar sekarang
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-column">
+                    <div class="logo">
+                        SkillUp <span>LEARNING</span>
+                    </div>
+
+                    <p style="font-size:14px;color:#666;margin-top:12px">
+                        Platform pengembangan kompetensi
+                        dan pembelajaran profesional.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Bisnis</h4>
+                    <a href="#courses" data-topic="Finance">Keuangan</a>
+                    <a href="#courses" data-topic="Leadership">Kepemimpinan</a>
+                    <a href="#courses" data-topic="Marketing">Pemasaran</a>
+                    <a href="#courses" data-topic="Excel">Microsoft Excel</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Teknologi</h4>
+                    <a href="#courses" data-topic="Python">Python</a>
+                    <a href="#courses" data-topic="Artificial Intelligence">Artificial Intelligence</a>
+                    <a href="#courses" data-topic="Power BI">Power BI</a>
+                    <a href="#courses" data-topic="Data">Analisis Data</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <a href="#courses">Katalog kursus</a>
+                    <a href="#learning-paths">Learning Path</a>
+                    <a href="#features">Fitur pembelajaran</a>
+                    <a href="#" onclick="showBusiness();return false;">
+                        Solusi perusahaan
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 SkillUp Learning</span>
+                <span>Demo independen · Bahasa Indonesia</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- COURSE DETAIL MODAL -->
+
+    <dialog id="courseModal">
+        <button class="modal-close"
+                onclick="closeModal()"
+                aria-label="Tutup">
+            ×
+        </button>
+
+        <div id="modalContent"></div>
+    </dialog>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const courses = [
+            {
+                id: 1,
+                title: "Microsoft Excel Essentials",
+                category: "Bisnis",
+                duration: "2j 15m",
+                icon: "▦",
+                color: "#217346",
+                level: "Pemula",
+                tags: "excel spreadsheet finance data"
+            },
+            {
+                id: 2,
+                title: "Financial Modeling & Valuation",
+                category: "Bisnis",
+                duration: "4j 20m",
+                icon: "↗",
+                color: "#284e68",
+                level: "Menengah",
+                tags: "financial finance keuangan valuation"
+            },
+            {
+                id: 3,
+                title: "Artificial Intelligence Fundamentals",
+                category: "Teknologi",
+                duration: "1j 45m",
+                icon: "AI",
+                color: "#554a91",
+                level: "Pemula",
+                tags: "artificial intelligence ai teknologi"
+            },
+            {
+                id: 4,
+                title: "Python for Data Analysis",
+                category: "Teknologi",
+                duration: "3j 10m",
+                icon: "{ }",
+                color: "#306998",
+                level: "Menengah",
+                tags: "python data programming"
+            },
+            {
+                id: 5,
+                title: "Leadership & Management",
+                category: "Bisnis",
+                duration: "2j 30m",
+                icon: "♟",
+                color: "#92744b",
+                level: "Semua level",
+                tags: "leadership management kepemimpinan"
+            },
+            {
+                id: 6,
+                title: "Power BI Essential Training",
+                category: "Teknologi",
+                duration: "3j 45m",
+                icon: "▥",
+                color: "#a77c16",
+                level: "Pemula",
+                tags: "power bi data dashboard"
+            },
+            {
+                id: 7,
+                title: "Graphic Design Foundations",
+                category: "Kreatif",
+                duration: "2j 10m",
+                icon: "✎",
+                color: "#a65273",
+                level: "Pemula",
+                tags: "graphic design desain"
+            },
+            {
+                id: 8,
+                title: "Presentation & Storytelling",
+                category: "Kreatif",
+                duration: "1j 50m",
+                icon: "▣",
+                color: "#b26443",
+                level: "Semua level",
+                tags: "presentation storytelling communication"
+            },
+            {
+                id: 9,
+                title: "Corporate Finance Fundamentals",
+                category: "Bisnis",
+                duration: "3j 25m",
+                icon: "$",
+                color: "#315b69",
+                level: "Menengah",
+                tags: "finance financial keuangan corporate"
+            },
+            {
+                id: 10,
+                title: "Digital Marketing Strategy",
+                category: "Bisnis",
+                duration: "2j 40m",
+                icon: "◎",
+                color: "#bc7044",
+                level: "Pemula",
+                tags: "digital marketing pemasaran"
+            },
+            {
+                id: 11,
+                title: "SQL for Business Analytics",
+                category: "Teknologi",
+                duration: "4j 10m",
+                icon: "SQL",
+                color: "#435c80",
+                level: "Menengah",
+                tags: "sql data analytics programming"
+            },
+            {
+                id: 12,
+                title: "UI/UX Design Essentials",
+                category: "Kreatif",
+                duration: "3j 20m",
+                icon: "UI",
+                color: "#7c559e",
+                level: "Pemula",
+                tags: "ui ux design desain"
+            }
+        ];
+
+        const topics = [
+            "Excel",
+            "Financial Modeling",
+            "Artificial Intelligence",
+            "Python",
+            "Leadership",
+            "Power BI",
+            "Graphic Design",
+            "Storytelling",
+            "Corporate Finance",
+            "Digital Marketing",
+            "SQL",
+            "UI/UX Design"
+        ];
+
+        const lessons = [
+            "Pengenalan kursus",
+            "Konsep dan teori utama",
+            "Penerapan dan latihan praktis",
+            "Evaluasi pembelajaran"
+        ];
+
+        let selectedCategory = "Semua";
+        let showSavedOnly = false;
+        let selectedPath = null;
+
+        function readStorage(key, fallback) {
+            try {
+                return JSON.parse(
+                    localStorage.getItem(key)
+                ) ?? fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        let savedCourses = readStorage(
+            "skillup_saved", []
+        );
+
+        let learningProgress = readStorage(
+            "skillup_progress", {}
+        );
+
+        function persist() {
+            try {
+                localStorage.setItem(
+                    "skillup_saved",
+                    JSON.stringify(savedCourses)
+                );
+
+                localStorage.setItem(
+                    "skillup_progress",
+                    JSON.stringify(learningProgress)
+                );
+            } catch {
+                // Platform tetap berjalan jika storage dibatasi.
+            }
+        }
+
+        const courseGrid = document.getElementById("courseGrid");
+        const searchInput = document.getElementById("searchInput");
+        const courseModal = document.getElementById("courseModal");
+        const modalContent = document.getElementById("modalContent");
+        const savedButton = document.getElementById("savedButton");
+
+        function getProgress(id) {
+            const completed = learningProgress[id] || [];
+            return Math.round(
+                completed.length / lessons.length * 100
+            );
+        }
+
+        // Render course catalog
+
+        function renderCourses() {
+            const query = searchInput.value
+                .toLowerCase()
+                .trim();
+
+            const filtered = courses.filter(course => {
+
+                const matchCategory =
+                    selectedCategory === "Semua" ||
+                    course.category === selectedCategory;
+
+                const matchSearch =
+                    `${course.title} ${course.tags} ${course.category}`
+                        .toLowerCase()
+                        .includes(query);
+
+                const matchSaved =
+                    !showSavedOnly ||
+                    savedCourses.includes(course.id);
+
+                const matchPath =
+                    !selectedPath ||
+                    selectedPath.includes(course.id);
+
+                return matchCategory &&
+                       matchSearch &&
+                       matchSaved &&
+                       matchPath;
+            });
+
+            savedButton.textContent = showSavedOnly
+                ? "Semua kursus"
+                : `Favorit (${savedCourses.length})`;
+
+            document.querySelectorAll("[data-category]")
+                .forEach(button => {
+                    button.classList.toggle(
+                        "active",
+                        button.dataset.category === selectedCategory
+                    );
+                });
+
+            if (!filtered.length) {
+                courseGrid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Tidak ada kursus ditemukan</h3>
+                        <p>Coba kata kunci atau kategori lain.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            courseGrid.innerHTML = filtered.map(course => {
+
+                const saved = savedCourses.includes(course.id);
+                const progress = getProgress(course.id);
+
+                return `
+                    <article class="course-card">
+
+                        <div class="course-thumbnail"
+                             style="background:linear-gradient(
+                                135deg, ${course.color}, #253744
+                             )"
+                             onclick="openCourse(${course.id})">
+
+                            ${course.icon}
+
+                            <span class="duration">
+                                ${course.duration}
+                            </span>
+
+                        </div>
+
+                        <div class="course-content">
+
+                            <div class="course-type">
+                                Kursus · ${course.category}
+                            </div>
+
+                            <h3 class="course-title">
+                                <a href="#"
+                                   style="color:inherit"
+                                   onclick="openCourse(${course.id});
+                                            return false;">
+                                    ${course.title}
+                                </a>
+                            </h3>
+
+                            <p class="course-author">
+                                SkillUp Academy
+                            </p>
+
+                            ${progress > 0 ? `
+                                <div class="progress-track">
+                                    <div class="progress-bar"
+                                         style="width:${progress}%">
+                                    </div>
+                                </div>
+                                <small>${progress}% selesai</small>
+                            ` : ""}
+
+                            <div class="course-footer">
+
+                                <span>${course.level}</span>
+
+                                <button class="bookmark"
+                                        aria-label="Simpan kursus"
+                                        onclick="toggleSaved(${course.id})">
+                                    ${saved ? "★" : "☆"}
+                                </button>
+
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Category filters
+
+        document.querySelectorAll("[data-category]")
+            .forEach(button => {
+                button.addEventListener("click", () => {
+
+                    selectedCategory = button.dataset.category;
+                    showSavedOnly = false;
+                    selectedPath = null;
+
+                    document.getElementById(
+                        "catalogTitle"
+                    ).textContent = "Jelajahi kursus populer";
+
+                    renderCourses();
+                });
+            });
+
+        // Live search
+
+        searchInput.addEventListener("input", () => {
+            showSavedOnly = false;
+            selectedPath = null;
+            selectedCategory = "Semua";
+
+            document.getElementById(
+                "catalogTitle"
+            ).textContent = searchInput.value
+                ? "Hasil pencarian"
+                : "Jelajahi kursus populer";
+
+            renderCourses();
+        });
+
+        searchInput.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                scrollToCourses();
+            }
+        });
+
+        // Bookmark functionality
+
+        function toggleSaved(id) {
+            if (savedCourses.includes(id)) {
+                savedCourses = savedCourses.filter(
+                    item => item !== id
+                );
+            } else {
+                savedCourses.push(id);
+            }
+
+            persist();
+            renderCourses();
+        }
+
+        savedButton.addEventListener("click", () => {
+
+            showSavedOnly = !showSavedOnly;
+            selectedCategory = "Semua";
+            selectedPath = null;
+            searchInput.value = "";
+
+            document.getElementById(
+                "catalogTitle"
+            ).textContent = showSavedOnly
+                ? "Kursus favorit Anda"
+                : "Jelajahi kursus populer";
+
+            renderCourses();
+            scrollToCourses();
+        });
+
+        // Topic navigation
+
+        document.getElementById("topicList").innerHTML =
+            topics.map(topic => `
+                <button class="chip"
+                        data-topic="${topic}">
+                    ${topic}
+                </button>
+            `).join("");
+
+        document.querySelectorAll("[data-topic]")
+            .forEach(element => {
+                element.addEventListener("click", event => {
+                    event.preventDefault();
+
+                    searchInput.value = element.dataset.topic;
+                    selectedCategory = "Semua";
+                    selectedPath = null;
+                    showSavedOnly = false;
+
+                    document.getElementById(
+                        "catalogTitle"
+                    ).textContent = "Hasil pencarian";
+
+                    renderCourses();
+                    scrollToCourses();
+                });
+            });
+
+        // Course detail
+
+        function openCourse(id) {
+
+            const course = courses.find(item => item.id === id);
+
+            if (!course) return;
+
+            const completed = learningProgress[id] || [];
+            const progress = getProgress(id);
+
+            modalContent.innerHTML = `
+                <div class="modal-category">
+                    ${course.category} · ${course.duration}
+                </div>
+
+                <h2 class="modal-title">
+                    ${course.title}
+                </h2>
+
+                <p>
+                    Pelajari konsep dasar dan penerapan praktis
+                    untuk mengembangkan keahlian profesional Anda.
+                </p>
+
+                <div class="progress-track">
+                    <div class="progress-bar"
+                         style="width:${progress}%">
+                    </div>
+                </div>
+
+                <small>${progress}% materi ditandai selesai</small>
+
+                <h3 style="margin-top:20px">
+                    Materi pembelajaran
+                </h3>
+
+                <ul class="lesson-list">
+                    ${lessons.map((lesson, index) => `
+                        <li>
+                            <label>
+                                <input type="checkbox"
+                                    ${completed.includes(index)
+                                        ? "checked" : ""}
+                                    onchange="toggleLesson(
+                                        ${id}, ${index}
+                                    )">
+                                ${index + 1}. ${lesson}
+                            </label>
+                        </li>
+                    `).join("")}
+                </ul>
+
+                <div class="notice">
+                    Ini merupakan demonstrasi katalog dan
+                    pelacakan pembelajaran. Video serta materi
+                    kursus asli belum terhubung.
+                </div>
+
+                <button class="btn btn-outline"
+                        onclick="toggleSaved(${id});openCourse(${id})">
+
+                    ${savedCourses.includes(id)
+                        ? "Hapus dari favorit"
+                        : "Simpan kursus"}
+
+                </button>
+            `;
+
+            if (!courseModal.open) {
+                courseModal.showModal();
+            }
+        }
+
+        // Learning progress
+
+        function toggleLesson(id, lessonIndex) {
+
+            if (!learningProgress[id]) {
+                learningProgress[id] = [];
+            }
+
+            const completed = learningProgress[id];
+
+            if (completed.includes(lessonIndex)) {
+                learningProgress[id] = completed.filter(
+                    item => item !== lessonIndex
+                );
+            } else {
+                completed.push(lessonIndex);
+            }
+
+            persist();
+            renderCourses();
+            openCourse(id);
+        }
+
+        // Learning paths
+
+        function openPath(path) {
+
+            const paths = {
+                finance: {
+                    title: "Financial Analyst Learning Path",
+                    ids: [1, 2, 9, 6]
+                },
+                data: {
+                    title: "Data Analyst Learning Path",
+                    ids: [1, 4, 6, 11]
+                },
+                leader: {
+                    title: "Business Leader Learning Path",
+                    ids: [5, 8, 9, 10]
+                }
+            };
+
+            const chosen = paths[path];
+
+            if (!chosen) return;
+
+            selectedPath = chosen.ids;
+            selectedCategory = "Semua";
+            showSavedOnly = false;
+            searchInput.value = "";
+
+            document.getElementById(
+                "catalogTitle"
+            ).textContent = chosen.title;
+
+            renderCourses();
+            scrollToCourses();
+        }
+
+        // Business modal
+
+        function showBusiness() {
+
+            modalContent.innerHTML = `
+                <div class="modal-category">
+                    SKILLUP FOR BUSINESS
+                </div>
+
+                <h2 class="modal-title">
+                    Kembangkan kompetensi tim Anda
+                </h2>
+
+                <p>
+                    Bangun program pembelajaran yang relevan
+                    untuk kebutuhan organisasi.
+                </p>
+
+                <ul class="lesson-list">
+                    <li>Katalog pembelajaran perusahaan</li>
+                    <li>Learning path sesuai divisi</li>
+                    <li>Employee development dashboard</li>
+                    <li>Monitoring penyelesaian kursus</li>
+                </ul>
+
+                <div class="notice">
+                    Modul administrasi perusahaan merupakan
+                    rencana pengembangan dan belum aktif
+                    pada versi front-end ini.
+                </div>
+
+                <button class="btn btn-primary"
+                        onclick="closeModal();scrollToCourses()">
+                    Jelajahi katalog
+                </button>
+            `;
+
+            if (!courseModal.open) {
+                courseModal.showModal();
+            }
+        }
+
+        function closeModal() {
+            courseModal.close();
+        }
+
+        function scrollToCourses() {
+            document.getElementById("courses")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+        }
+
+        courseModal.addEventListener("click", event => {
+            if (event.target === courseModal) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+
+        renderCourses();
+
+    </script>
+
+</body>
+</html>
